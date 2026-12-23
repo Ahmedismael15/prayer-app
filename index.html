@@ -89,8 +89,8 @@ main{padding:14px 14px 8px}
 .pray.done .nm{color:var(--brandLite)}
 .pray.done .tm{color:#c8b96f}
 .pray:active .chk{transform:scale(.94)}
-.pray.sun{opacity:.62}
-.pray.sun .chk{visibility:hidden}
+.pray .sunline{display:block; margin-top:5px; font-size:11.5px; font-weight:600; color:#6c8280}
+.pray .sunline b{font-weight:700; color:#8ba5a3; font-variant-numeric:tabular-nums}
 .pray.next .tm::after{content:" · الجاية"; color:var(--brand); font-weight:800}
 
 /* calendar */
@@ -359,16 +359,16 @@ main{padding:14px 14px 8px}
     PRAYERS.forEach(function (p) {
       var k = p[0];
       var isNext = !opts.noNext && k === nx.key && !nx.tomorrow;
+      var sun = k === 'fajr'
+        ? '<span class="sunline">الشروق <b>' + clock(t.sunrise) + '</b></span>'
+        : '';
       rows += '<button type="button" class="pray' + (d[k] ? ' done' : '') + (isNext ? ' next' : '') + '"' +
         ' data-pray="' + k + '" data-day="' + key + '"' + (opts.readonly ? ' disabled' : '') + '>' +
         '<span class="grow"><span class="nm">' + p[1] + '</span>' +
-        '<span class="tm">' + clock(t[k]) + '</span></span>' +
+        '<span class="tm">' + clock(t[k]) + '</span>' + sun + '</span>' +
         '<span class="chk" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg></span>' +
         '</button>';
     });
-    rows += '<div class="pray sun"><span class="grow"><span class="nm">الشروق</span>' +
-      '<span class="tm">' + clock(t.sunrise) + '</span></span>' +
-      '<span class="chk"><svg viewBox="0 0 24 24"></svg></span></div>';
     return rows;
   }
 
